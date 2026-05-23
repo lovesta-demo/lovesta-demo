@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVESTA - Beta Testing Feedback Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            padding: 40px 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .form-group label .required {
+            color: #e74c3c;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .radio-option label,
+        .checkbox-option label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #333;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            background: #f9f9f9;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 600px) {
+            .form-section {
+                padding: 25px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>💄 LOVESTA</h1>
+            <p>Beta Testing Feedback Form</p>
+        </div>
+        
+        <!-- FORM -->
+        <div class="form-section">
+            <div class="success-message" id="successMessage">
+                ✅ Thank you! Your feedback has been submitted successfully!
+            </div>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="info-box">
+                📋 Your feedback helps us improve LOVESTA. It takes just 2-3 minutes to complete this form.
+            </div>
+            
+            <form id="feedbackForm">
+                <!-- Q1: Name -->
+                <div class="form-group">
+                    <label for="name">Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <!-- Q2: Phone -->
+                <div class="form-group">
+                    <label for="phone">Phone / WhatsApp Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Enter your 10-digit phone number">
+                </div>
+                
+                <!-- Q3: Email -->
+                <div class="form-group">
+                    <label for="email">Email Address (Optional)</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email">
+                </div>
+                
+                <!-- Q4: Age Group -->
+                <div class="form-group">
+                    <label>Age Group <span class="required">*</span></label>
+                    <select name="ageGroup" required>
+                        <option value="">-- Select Age Group --</option>
+                        <option value="18-25">18-25 years</option>
+                        <option value="26-35">26-35 years</option>
+                        <option value="36-45">36-45 years</option>
+                        <option value="45+">45+ years</option>
+                    </select>
+                </div>
+                
+                <!-- Q5: App Experience -->
+                <div class="form-group">
+                    <label>Did the app work properly? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="app_yes" name="appWorks" value="Yes, perfectly" required>
+                            <label for="app_yes">Yes, perfectly ✅</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="app_mostly" name="appWorks" value="Yes, mostly">
+                            <label for="app_mostly">Yes, mostly 👍</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="app_issues" name="appWorks" value="Had some issues">
+                            <label for="app_issues">Had some issues ⚠️</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="app_no" name="appWorks" value="Didn't work">
+                            <label for="app_no">Didn't work ❌</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q6: Ease of Use -->
+                <div class="form-group">
+                    <label>How easy was it to use? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="ease_very" name="easeOfUse" value="Very easy" required>
+                            <label for="ease_very">Very easy - anyone can use 👌</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="ease_easy" name="easeOfUse" value="Easy">
+                            <label for="ease_easy">Easy - simple to navigate 👍</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="ease_moderate" name="easeOfUse" value="Moderate">
+                            <label for="ease_moderate">Moderate - some confusion 🤔</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="ease_difficult" name="easeOfUse" value="Difficult">
+                            <label for="ease_difficult">Difficult - hard to use 😟</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q7: Price Comparison Clarity -->
+                <div class="form-group">
+                    <label>Was the price comparison clear? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="clarity_very" name="priceClarity" value="Very clear" required>
+                            <label for="clarity_very">Very clear - easy to compare 👍</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="clarity_clear" name="priceClarity" value="Clear">
+                            <label for="clarity_clear">Clear - I understood 👌</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="clarity_confusing" name="priceClarity" value="Confusing">
+                            <label for="clarity_confusing">Confusing - hard to understand 🤔</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="clarity_very_confusing" name="priceClarity" value="Very confusing">
+                            <label for="clarity_very_confusing">Very confusing - didn't understand 😟</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q8: Monthly Savings -->
+                <div class="form-group">
+                    <label>How much would you save monthly? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="save_0" name="monthlySavings" value="₹0-500" required>
+                            <label for="save_0">₹0-500 per month</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="save_500" name="monthlySavings" value="₹500-1000">
+                            <label for="save_500">₹500-1000 per month</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="save_1000" name="monthlySavings" value="₹1000-2000">
+                            <label for="save_1000">₹1000-2000 per month</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="save_2000" name="monthlySavings" value="₹2000+">
+                            <label for="save_2000">₹2000+ per month</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q9: Regular Usage -->
+                <div class="form-group">
+                    <label>Would you use before every purchase? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="usage_yes" name="regularUsage" value="Yes, definitely" required>
+                            <label for="usage_yes">Yes, definitely - every time! ✅</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="usage_sometimes" name="regularUsage" value="Sometimes">
+                            <label for="usage_sometimes">Sometimes - when I remember 👍</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="usage_maybe" name="regularUsage" value="Maybe">
+                            <label for="usage_maybe">Maybe - not sure yet 🤔</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="usage_no" name="regularUsage" value="Never">
+                            <label for="usage_no">Never - not interested 😞</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q10: Recommendation -->
+                <div class="form-group">
+                    <label>Would you recommend to friends? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="recommend_yes" name="recommend" value="Yes, definitely" required>
+                            <label for="recommend_yes">Yes, definitely ✅</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="recommend_maybe" name="recommend" value="Maybe">
+                            <label for="recommend_maybe">Maybe 👍</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="recommend_no" name="recommend" value="No">
+                            <label for="recommend_no">No ❌</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q11: Features to Add -->
+                <div class="form-group">
+                    <label for="features">What features should we add?</label>
+                    <textarea id="features" name="features" placeholder="e.g., Price alerts, Price history, Live chat support, etc."></textarea>
+                </div>
+                
+                <!-- Q12: Additional Feedback -->
+                <div class="form-group">
+                    <label for="feedback">Any other feedback or suggestions?</label>
+                    <textarea id="feedback" name="feedback" placeholder="Share your thoughts..."></textarea>
+                </div>
+                
+                <!-- BUTTONS -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit">📤 Submit Feedback</button>
+                    <button type="reset" class="btn btn-reset">🔄 Clear Form</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <strong>LOVESTA Beta Testing</strong><br>
+            Your feedback helps us build a better app! 💪
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Google Form submission endpoint (you'll configure this)
+        // For now, we'll use a local storage + form submission approach
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(form);
+            const data = {
+                timestamp: new Date().toLocaleString('en-IN'),
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                ageGroup: formData.get('ageGroup'),
+                appWorks: formData.get('appWorks'),
+                easeOfUse: formData.get('easeOfUse'),
+                priceClarity: formData.get('priceClarity'),
+                monthlySavings: formData.get('monthlySavings'),
+                regularUsage: formData.get('regularUsage'),
+                recommend: formData.get('recommend'),
+                features: formData.get('features'),
+                feedback: formData.get('feedback')
+            };
+            
+            // Validate phone number
+            const phone = formData.get('phone').trim();
+            if (!/^\d{10}$/.test(phone)) {
+                errorMessage.textContent = '❌ Please enter a valid 10-digit phone number';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            try {
+                // Send to Google Sheets (via Apps Script)
+                // Replace YOUR_GOOGLE_FORM_ID with actual form ID
+                const googleFormUrl = 'https://docs.google.com/forms/d/YOUR_GOOGLE_FORM_ID/formResponse';
+                
+                // For demo: Store in local storage
+                let allResponses = JSON.parse(localStorage.getItem('lovestaFeedback')) || [];
+                allResponses.push(data);
+                localStorage.setItem('lovestaFeedback', JSON.stringify(allResponses));
+                
+                // Show success message
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'block';
+                form.style.display = 'none';
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    form.reset();
+                    form.style.display = 'block';
+                    successMessage.style.display = 'none';
+                }, 3000);
+                
+                // Log for reference
+                console.log('Feedback submitted:', data);
+                
+            } catch (error) {
+                errorMessage.textContent = '❌ Error submitting feedback. Please try again.';
+                errorMessage.style.display = 'block';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
